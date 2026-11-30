@@ -1,68 +1,76 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  BarChart3,
-  Bell,
-  Building2,
-  CalendarDays,
-  CheckCircle2,
-  ClipboardCheck,
-  CreditCard,
-  Megaphone,
-  Shield,
-  Trophy,
-  Users,
-  Zap,
-} from "lucide-react";
+import type { ReactNode } from "react";
+import { AlertTriangle, Bell, Building2, ClipboardCheck, CreditCard, MessageCircle, Shield, Timer, Trophy, Users, type LucideIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { DemoForm, Pricing, SavingsCalculator, WhatsAppFab } from "@/components/landing/sections";
+import { whatsappLink } from "@/lib/contact";
 import heroImage from "@/assets/hero-cancha.jpg";
 
-const MODULES = [
-  { icon: Users, title: "Jugadores", text: "Fichas, estados y acudientes." },
-  { icon: Shield, title: "Categorías y equipos", text: "Organización deportiva completa." },
-  { icon: CalendarDays, title: "Calendario", text: "Entrenamientos, partidos y torneos." },
-  { icon: ClipboardCheck, title: "Asistencia", text: "Registro rápido en pocos pasos." },
-  { icon: BarChart3, title: "Indicadores", text: "Estadísticas y evolución por jugador." },
-  { icon: CreditCard, title: "Pagos", text: "Matrículas, mensualidades y alertas." },
+type Item = { icon: LucideIcon; title: string; text: string };
+
+const PROBLEMS: Item[] = [
+  { icon: CreditCard, title: "Pagos atrasados", text: "Mensualidades que se olvidan y cartera que nadie sigue a tiempo." },
+  { icon: ClipboardCheck, title: "Asistencia en papel", text: "Planillas que se pierden y datos imposibles de analizar." },
+  { icon: AlertTriangle, title: "Deserción sin detectar", text: "Jugadores que dejan de venir y te enteras cuando ya se fueron." },
+];
+const DIFFERENTIATORS: Item[] = [
+  { icon: Trophy, title: "Torneos estilo Champions", text: "Grupos, tablas y llaves eliminatorias hasta la final." },
+  { icon: Users, title: "Portal de padres", text: "Las familias ven asistencia, evaluaciones y pagos de sus hijos." },
+  { icon: Timer, title: "Modo Cancha", text: "Planifica la sesión y dirígela con cronómetro desde el celular." },
+  { icon: Bell, title: "Alertas de deserción", text: "Aviso automático cuando un jugador baja del umbral de asistencia." },
+  { icon: MessageCircle, title: "Recordatorios por WhatsApp", text: "Avisos directos al WhatsApp de las familias." },
+];
+const STEPS = [
+  { title: "Solicita tu demo", text: "Te contactamos por WhatsApp y activamos tu escuela." },
+  { title: "Carga tu escuela", text: "Registra categorías, equipos, jugadores e invita a tu equipo." },
+  { title: "Opera y decide", text: "Toma asistencia, cobra mensualidades y sigue los indicadores." },
+];
+const ROLES: Item[] = [
+  { icon: Building2, title: "Director", text: "Controla pagos, jugadores, entrenadores e indicadores de la escuela." },
+  { icon: ClipboardCheck, title: "Entrenador", text: "Planifica entrenamientos, toma asistencia y evalúa a sus jugadores." },
+  { icon: Users, title: "Acudiente", text: "Sigue el progreso, la agenda y los pagos de sus hijos." },
+  { icon: Shield, title: "Jugador", text: "Consulta su asistencia, evaluaciones y estadísticas." },
+];
+const FAQ = [
+  { q: "¿Necesito instalar algo?", a: "No. Funciona desde el navegador del computador o del celular." },
+  { q: "¿Mis datos están separados de otras escuelas?", a: "Sí. Cada escuela tiene su información aislada y cada usuario solo ve lo que su rol permite." },
+  { q: "¿Puedo cambiar de plan?", a: "Sí, puedes subir o bajar de plan cuando tu número de alumnos cambie." },
+  { q: "¿Qué incluye el pago anual?", a: "Pagas 10 meses y usas la plataforma 12: dos meses gratis." },
+  { q: "¿Cómo entran los padres y entrenadores?", a: "La escuela les envía una invitación y cada uno crea su propia contraseña." },
 ];
 
-const BENEFITS = [
-  {
-    icon: Building2,
-    title: "Gestión centralizada",
-    text: "Toda la información administrativa y deportiva de tu escuela en un solo lugar.",
-  },
-  {
-    icon: Zap,
-    title: "Automatización real",
-    text: "Indicadores, alertas y recordatorios calculados a partir de tus propios datos.",
-  },
-  {
-    icon: Bell,
-    title: "Alertas accionables",
-    text: "La plataforma detecta situaciones que requieren seguimiento y las explica.",
-  },
-  {
-    icon: Megaphone,
-    title: "Comunicación",
-    text: "Comunicados por escuela, categoría, equipo o jugador.",
-  },
-  {
-    icon: Trophy,
-    title: "Seguimiento deportivo",
-    text: "Evaluaciones, estadísticas y evolución de cada jugador.",
-  },
-  {
-    icon: Shield,
-    title: "Multi-escuela",
-    text: "Arquitectura preparada para operar varias escuelas con datos aislados.",
-  },
-];
+function Section({ id, title, text, band, children }: { id?: string; title: string; text?: string; band?: boolean; children: ReactNode }) {
+  return (
+    <section id={id} className={band ? "border-y border-border bg-card/40" : undefined}>
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <h2 className="text-2xl font-semibold sm:text-3xl">{title}</h2>
+        {text && <p className="mt-2 max-w-2xl text-muted-foreground">{text}</p>}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function Cards({ items, cols }: { items: Item[]; cols: string }) {
+  return (
+    <div className={`mt-10 grid gap-4 sm:grid-cols-2 ${cols}`}>
+      {items.map((b) => (
+        <div key={b.title} className="rounded-xl border border-border/70 bg-card/70 p-6 transition-colors hover:border-primary/40">
+          <span className="inline-flex rounded-lg bg-primary/10 p-2 text-primary"><b.icon className="size-5" /></span>
+          <h3 className="mt-4 font-display text-lg font-semibold">{b.title}</h3>
+          <p className="mt-1.5 text-sm text-muted-foreground">{b.text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FútbolGestión — Gestiona tu escuela de fútbol desde un solo lugar" },
+      { title: "FútbolGestión — Tu escuela de fútbol organizada y al día con los pagos" },
       {
         name: "description",
         content:
@@ -101,125 +109,79 @@ function LandingPage() {
       <main>
         {/* Hero */}
         <section className="relative overflow-hidden">
-          <img
-            src={heroImage}
-            alt="Entrenamiento de fútbol juvenil bajo luces de estadio"
-            width={1600}
-            height={1000}
-            className="absolute inset-0 h-full w-full object-cover opacity-40"
-          />
+          <img src={heroImage} alt="Entrenamiento de fútbol juvenil bajo luces de estadio" width={1600} height={1000} className="absolute inset-0 h-full w-full object-cover opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
           <div className="surface-grid absolute inset-0 opacity-40" />
           <div className="relative mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6 sm:pb-32 sm:pt-28">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary">
-              Plataforma multi-escuela
-            </p>
+            <p className="text-sm font-medium uppercase tracking-widest text-primary">Gestión para escuelas de fútbol</p>
             <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight sm:text-6xl">
-              Gestiona tu escuela de fútbol <span className="text-gradient-pitch">desde un solo lugar</span>
+              Tu escuela de fútbol, <span className="text-gradient-pitch">organizada y al día con los pagos</span>
             </h1>
             <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
-              Centraliza jugadores, entrenamientos, asistencia, pagos, estadísticas y comunicación
-              en una plataforma inteligente que apoya tus decisiones.
+              Jugadores, asistencia, mensualidades, torneos y comunicación con las familias en una sola plataforma.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" asChild>
-                <a href="#modulos">Conocer plataforma</a>
-              </Button>
+              <Button size="lg" asChild><a href="#demo">Solicitar demo gratis</a></Button>
               <Button size="lg" variant="outline" asChild>
-                <Link to="/auth">Iniciar sesión</Link>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4" /> Escribir por WhatsApp</a>
               </Button>
             </div>
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              {["Multi-tenant por escuela", "Roles por usuario", "Alertas basadas en datos"].map(
-                (item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <CheckCircle2 className="size-4 text-primary" /> {item}
-                  </li>
-                ),
-              )}
-            </ul>
           </div>
         </section>
 
-        {/* Beneficios */}
-        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="text-2xl font-semibold sm:text-3xl">
-            Menos planillas, más decisiones
-          </h2>
-          <p className="mt-2 max-w-2xl text-muted-foreground">
-            La plataforma procesa la información que registras y la convierte en indicadores,
-            alertas y recomendaciones explicables.
-          </p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {BENEFITS.map((b) => (
-              <div
-                key={b.title}
-                className="rounded-xl border border-border/70 bg-card/70 p-6 transition-colors hover:border-primary/40"
-              >
-                <span className="inline-flex rounded-lg bg-primary/10 p-2 text-primary">
-                  <b.icon className="size-5" />
-                </span>
-                <h3 className="mt-4 font-display text-lg font-semibold">{b.title}</h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">{b.text}</p>
-              </div>
+        <Section title="¿Te suena familiar?" text="Los tres problemas que más le cuestan a una escuela de fútbol.">
+          <Cards items={PROBLEMS} cols="lg:grid-cols-3" />
+        </Section>
+
+        <Section id="modulos" band title="Lo que nos hace diferentes" text="Herramientas pensadas para el día a día de la cancha.">
+          <Cards items={DIFFERENTIATORS} cols="lg:grid-cols-3" />
+        </Section>
+
+        <Section title="Cómo funciona" text="Empieza en tres pasos.">
+          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="rounded-xl border border-border/70 bg-card/70 p-6">
+                <span className="font-display text-3xl font-bold text-primary">0{i + 1}</span>
+                <h3 className="mt-3 font-display text-lg font-semibold">{s.title}</h3>
+                <p className="mt-1.5 text-sm text-muted-foreground">{s.text}</p>
+              </li>
             ))}
-          </div>
-        </section>
+          </ol>
+        </Section>
 
-        {/* Módulos */}
-        <section id="modulos" className="border-y border-border bg-card/40">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <h2 className="text-2xl font-semibold sm:text-3xl">Todos los módulos, un mismo sistema</h2>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {MODULES.map((m) => (
-                <div key={m.title} className="flex items-start gap-4 rounded-xl border border-border/70 bg-background/60 p-5">
-                  <m.icon className="mt-0.5 size-5 shrink-0 text-primary" />
-                  <div>
-                    <h3 className="font-medium">{m.title}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{m.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Section band title="Un panel para cada rol" text="Cada persona ve solo lo que le corresponde.">
+          <Cards items={ROLES} cols="lg:grid-cols-4" />
+        </Section>
 
-        {/* Escalabilidad */}
-        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <h2 className="text-2xl font-semibold sm:text-3xl">
-                Preparada para una escuela. Lista para cien.
-              </h2>
-              <p className="mt-3 text-muted-foreground">
-                Cada escuela opera con sus propios usuarios, jugadores, entrenadores y pagos, con
-                aislamiento de datos a nivel de base de datos. La arquitectura modular permite
-                incorporar app móvil, notificaciones push, integraciones de pago e inteligencia
-                predictiva sin reconstruir la plataforma.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-border/70 bg-card/70 p-6 font-mono text-sm text-muted-foreground">
-              <p className="text-foreground">PLATAFORMA</p>
-              {["Escuela A", "Escuela B", "Escuela C"].map((s) => (
-                <div key={s} className="ml-4 mt-2 border-l border-border pl-3">
-                  <p className="text-foreground">├── {s}</p>
-                  <p>│&nbsp;&nbsp;&nbsp;└── usuarios · jugadores · equipos · pagos</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Section id="planes" title="Planes" text="Precios en pesos colombianos. Sin contratos de permanencia.">
+          <Pricing />
+        </Section>
 
-        {/* CTA */}
-        <section className="border-t border-border bg-card/40">
-          <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
-            <h2 className="text-2xl font-semibold sm:text-3xl">Empieza hoy con la escuela demo</h2>
-            <p className="mx-auto mt-2 max-w-md text-muted-foreground">
-              Crea tu cuenta y explora Academia Fútbol Futuro con datos ficticios precargados.
-            </p>
-            <Button size="lg" className="mt-6" asChild>
-              <Link to="/activar">Activar invitación</Link>
-            </Button>
+        <Section band title="Calcula cuánto te cuesta" text="Compara tu recaudo mensual con el valor del plan.">
+          <SavingsCalculator />
+        </Section>
+
+        <Section id="demo" title="Solicitar demo" text="Déjanos tus datos y te mostramos la plataforma con tu propia escuela.">
+          <DemoForm />
+        </Section>
+
+        <Section band title="Preguntas frecuentes">
+          <Accordion type="single" collapsible className="mt-8">
+            {FAQ.map((f) => (
+              <AccordionItem key={f.q} value={f.q}>
+                <AccordionTrigger>{f.q}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </Section>
+
+        <section className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
+          <h2 className="text-2xl font-semibold sm:text-3xl">Deja las planillas atrás este mes</h2>
+          <p className="mx-auto mt-2 max-w-md text-muted-foreground">Agenda una demo gratis y organiza tu escuela desde el primer día.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Button size="lg" asChild><a href="#demo">Solicitar demo gratis</a></Button>
+            <Button size="lg" variant="outline" asChild><a href={whatsappLink()} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a></Button>
           </div>
         </section>
       </main>
@@ -229,9 +191,13 @@ function LandingPage() {
           <span>
             Fútbol<span className="text-primary">Gestión</span>
           </span>
-          <span>Gestión integral de escuelas de fútbol.</span>
+          <nav className="flex gap-4">
+            <Link to="/privacidad" className="hover:text-foreground">Política de privacidad</Link>
+            <Link to="/terminos" className="hover:text-foreground">Términos</Link>
+          </nav>
         </div>
       </footer>
+      <WhatsAppFab />
     </div>
   );
 }

@@ -14,7 +14,9 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as ActivarRouteImport } from './routes/activar'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAcudienteRouteImport } from './routes/_authenticated/acudiente'
 import { Route as AuthenticatedCalendarioRouteImport } from './routes/_authenticated/calendario'
@@ -62,9 +64,19 @@ const McpRoute = McpRouteImport.update({
   path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerminosRoute = TerminosRouteImport.update({
+  id: '/terminos',
+  path: '/terminos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
@@ -194,7 +206,9 @@ export interface FileRoutesByFullPath {
   '/activar': typeof ActivarRoute
   '/auth': typeof AuthRoute
   '/mcp': typeof McpRoute
+  '/privacidad': typeof PrivacidadRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terminos': typeof TerminosRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/acudiente': typeof AuthenticatedAcudienteRoute
   '/calendario': typeof AuthenticatedCalendarioRoute
@@ -223,7 +237,9 @@ export interface FileRoutesByTo {
   '/activar': typeof ActivarRoute
   '/auth': typeof AuthRoute
   '/mcp': typeof McpRoute
+  '/privacidad': typeof PrivacidadRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terminos': typeof TerminosRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/acudiente': typeof AuthenticatedAcudienteRoute
   '/calendario': typeof AuthenticatedCalendarioRoute
@@ -254,7 +270,9 @@ export interface FileRoutesById {
   '/activar': typeof ActivarRoute
   '/auth': typeof AuthRoute
   '/mcp': typeof McpRoute
+  '/privacidad': typeof PrivacidadRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terminos': typeof TerminosRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/acudiente': typeof AuthenticatedAcudienteRoute
   '/_authenticated/calendario': typeof AuthenticatedCalendarioRoute
@@ -285,7 +303,9 @@ export interface FileRouteTypes {
     | '/activar'
     | '/auth'
     | '/mcp'
+    | '/privacidad'
     | '/reset-password'
+    | '/terminos'
     | '/.well-known/oauth-protected-resource'
     | '/acudiente'
     | '/calendario'
@@ -314,7 +334,9 @@ export interface FileRouteTypes {
     | '/activar'
     | '/auth'
     | '/mcp'
+    | '/privacidad'
     | '/reset-password'
+    | '/terminos'
     | '/.well-known/oauth-protected-resource'
     | '/acudiente'
     | '/calendario'
@@ -344,7 +366,9 @@ export interface FileRouteTypes {
     | '/activar'
     | '/auth'
     | '/mcp'
+    | '/privacidad'
     | '/reset-password'
+    | '/terminos'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/acudiente'
     | '/_authenticated/calendario'
@@ -375,7 +399,9 @@ export interface RootRouteChildren {
   ActivarRoute: typeof ActivarRoute
   AuthRoute: typeof AuthRoute
   McpRoute: typeof McpRoute
+  PrivacidadRoute: typeof PrivacidadRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  TerminosRoute: typeof TerminosRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
 }
@@ -417,11 +443,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terminos': {
+      id: '/terminos'
+      path: '/terminos'
+      fullPath: '/terminos'
+      preLoaderRoute: typeof TerminosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.well-known/oauth-protected-resource': {
@@ -636,7 +676,9 @@ const rootRouteChildren: RootRouteChildren = {
   ActivarRoute: ActivarRoute,
   AuthRoute: AuthRoute,
   McpRoute: McpRoute,
+  PrivacidadRoute: PrivacidadRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  TerminosRoute: TerminosRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,

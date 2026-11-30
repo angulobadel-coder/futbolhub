@@ -302,6 +302,33 @@ export type Database = {
           },
         ]
       }
+      demo_requests: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          school_name: string
+          students: number
+          whatsapp: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          school_name: string
+          students: number
+          whatsapp: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          school_name?: string
+          students?: number
+          whatsapp?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           category_id: string | null
