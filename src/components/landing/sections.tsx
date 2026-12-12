@@ -82,12 +82,15 @@ export function DemoForm() {
   const [done, setDone] = useState(false);
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const parsed = demoSchema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
+    const form = new FormData(e.currentTarget);
+    if (form.get("website")) { setDone(true); return; }
+    form.delete("website");
+    const parsed = demoSchema.safeParse(Object.fromEntries(form));
     if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Revisa los datos"); return; }
     setSending(true);
     const { error } = await supabase.from("demo_requests").insert(parsed.data);
     setSending(false);
-    if (error) { toast.error("No pudimos enviar tu solicitud. Intenta de nuevo."); return; }
+    if (error) { toast.error(error.message.includes("Ya recibimos") || error.message.includes("muchas solicitudes") ? error.message : "No pudimos enviar tu solicitud. Intenta de nuevo."); return; }
     setDone(true);
   }
   if (done) return <p className="mt-8 rounded-xl border border-primary/40 bg-primary/10 p-6 text-center">¡Gracias! Recibimos tu solicitud y te contactaremos por WhatsApp.</p>;
@@ -97,6 +100,7 @@ export function DemoForm() {
       <Field id="school_name" label="Escuela" placeholder="Nombre de la escuela" />
       <Field id="students" label="N.º de alumnos" type="number" placeholder="80" />
       <Field id="whatsapp" label="WhatsApp" type="tel" placeholder="+57 300 000 0000" />
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
       <Button type="submit" size="lg" disabled={sending} className="sm:col-span-2">{sending ? "Enviando…" : "Solicitar demo gratis"}</Button>
     </form>
   );

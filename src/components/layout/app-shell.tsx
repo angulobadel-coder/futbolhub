@@ -1,3 +1,4 @@
+import { isDemoEmail } from "@/lib/demo";
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
@@ -117,7 +118,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-  const nav = navFor(role, !!school);
+  const nav = navFor(role, !!school).filter((item) => item.ready);
+  const isDemo = isDemoEmail(user?.email);
 
   async function signOut() {
     try {
@@ -238,6 +240,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             Fútbol<span className="text-primary">Gestión</span>
           </span>
         </div>
+
+        {isDemo ? (
+          <div className="border-b border-border bg-muted/40 px-4 py-1.5 text-center text-xs text-muted-foreground">
+            Estás en una cuenta de demostración. Los datos son ficticios.
+          </div>
+        ) : null}
 
         {isSuperadmin && school ? (
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-primary/30 bg-primary/10 px-4 py-2 text-sm sm:px-6 lg:px-8">

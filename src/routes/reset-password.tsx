@@ -1,3 +1,4 @@
+import { isDemoEmail } from "@/lib/demo";
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -49,6 +50,10 @@ function ResetPasswordPage() {
 
     setPending(true);
     try {
+      const { data: current } = await supabase.auth.getUser();
+      if (isDemoEmail(current.user?.email)) {
+        throw new Error("Las cuentas de demostración no pueden cambiar su contraseña.");
+      }
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       toast.success("Contraseña actualizada. Inicia sesión de nuevo.");

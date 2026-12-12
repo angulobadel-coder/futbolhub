@@ -122,6 +122,8 @@ function LandingPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button size="lg" asChild><a href="#demo">Solicitar demo gratis</a></Button>
+            <Button size="lg" variant="secondary" asChild><Link to="/auth">Probar la demo ahora</Link></Button>
+              <Button size="lg" variant="secondary" asChild><Link to="/auth">Probar la demo ahora</Link></Button>
               <Button size="lg" variant="outline" asChild>
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4" /> Escribir por WhatsApp</a>
               </Button>

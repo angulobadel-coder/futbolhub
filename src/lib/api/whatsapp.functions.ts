@@ -36,6 +36,10 @@ async function assertCanSendWhatsApp(
     .select("role")
     .eq("user_id", userId);
   if (error) throw new Error("No pudimos verificar tu rol. Inténtalo de nuevo.");
+  const { data: isDemo } = await supabase.rpc("is_demo_account");
+  if (isDemo) {
+    throw new Error("Las cuentas de demostración no pueden enviar mensajes reales de WhatsApp.");
+  }
   const allowed = (roles ?? []).some((r) => AUTHORIZED_ROLES.has(r.role));
   if (!allowed) {
     throw new Error(
